@@ -24,26 +24,48 @@
     <meta property="og:title" content="언제끝나 - 스마트 시간·종료 시각 계산기" />
     <meta property="og:description" content="몇 시에 끝날지 헷갈릴 때! 단계별 소요 시간을 더해 정확한 종료 시각을 바로 확인하세요." />
     <meta property="og:url" content="https://when-end-kappa.vercel.app/" />
-    <meta property="og:image" content="https://when-end-kappa.vercel.app/icon.jpg" />
+    <meta property="og:image" content="https://when-end-kappa.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="언제끝나 - 스마트 시간·일정 종료 시각 계산기" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="언제끝나 - 스마트 시간 계산기" />
     <meta name="twitter:description" content="로그인 없이 1초 만에 끝나는 시간·종료 시각 계산기" />
+    <meta name="twitter:image" content="https://when-end-kappa.vercel.app/og-image.png" />
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "언제끝나",
-      "url": "https://when-end-kappa.vercel.app/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All",
-      "description": "비가입 기반 단계별 소요 시간 및 예상 종료 시각 계산기",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "언제끝나",
+          "url": "https://when-end-kappa.vercel.app/",
+          "image": "https://when-end-kappa.vercel.app/og-image.png",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "All",
+          "description": "비가입 기반 단계별 소요 시간 및 예상 종료 시각 계산기",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "KRW"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "언제끝나 시간 계산기는 어떻게 사용하나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "시작 시각을 기준으로 출근 준비, 공부, 요리, 운동 등 각 단계별 소요 시간(분/시간)을 추가하면 전체 예상 종료 시각과 단계별 타임라인이 즉시 자동 계산됩니다."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 
@@ -51,7 +73,22 @@
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   </head>
   <body class="bg-[#f9fafb]">
-    <div id="root"></div>
+    <div id="root">
+      <header style="max-width:720px;margin:32px auto 16px;padding:0 20px;font-family:sans-serif;color:#0f172a;">
+        <h1 style="font-size:26px;font-weight:800;margin:0 0 8px;">언제끝나 (WhenEnd) | 스마트 시간·일정 종료 시각 계산기</h1>
+        <p style="font-size:15px;color:#475569;line-height:1.6;">회원가입 없이 바로 계산하는 스마트 시간 계산기. 출근·공부·요리·운동·작업 단계별 소요 시간을 입력하면 예상 종료 시각과 타임라인을 즉시 계산합니다.</p>
+      </header>
+      <main style="max-width:720px;margin:0 auto 32px;padding:0 20px;font-family:sans-serif;color:#334155;line-height:1.7;">
+        <section>
+          <h2 style="font-size:18px;font-weight:700;margin-bottom:8px;">주요 시간 계산 기능</h2>
+          <ul>
+            <li>다단계 작업 소요 시간 합산 및 정확한 종료 시각(시:분) 계산</li>
+            <li>출근 루틴, 시험 공부, 요리 타이밍, 운동 세트별 타임라인 미리보기</li>
+            <li>자주 쓰는 일정 프리셋 저장 및 로그인 없는 무료 웹앱 실행</li>
+          </ul>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
