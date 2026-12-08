@@ -16,9 +16,12 @@ export function initGA4(measurementId?: string) {
 
   try {
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer?.push(args);
-    };
+    function gtagCommand() {
+      // gtag.js requires the native Arguments object (not an Array) to process queued commands.
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
+    }
+    window.gtag = gtagCommand;
     window.gtag('js', new Date());
     window.gtag('config', id, { send_page_view: true });
 
@@ -28,6 +31,7 @@ export function initGA4(measurementId?: string) {
     document.head.appendChild(script);
 
     initializedId = id;
+    lastPath = window.location.pathname;
   } catch {
     // Tracking must never interrupt app startup.
   }
